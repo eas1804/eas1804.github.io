@@ -15,7 +15,9 @@
 <p><img src="Credential.png" border=1>
 <OL>
 <li>Отключить Windows Defender Credential Guard
-<p><code>reg add "HKLM\SYSTEM\CurrentControlSet\Control\Lsa" /v LsaCfgFlags /t REG_DWORD /d 0 /f</code>
+
+<p><code>reg.exe add "HKLM\SYSTEM\CurrentControlSet\Control\Lsa" /v LsaCfgFlags /t REG_DWORD /d 0 /f</code>
+<p><code>reg.exe add "HKLM\SOFTWARE\Policies\Microsoft\Windows\DeviceGuard" /v LsaCfgFlags /t REG_DWORD /d 0 /f</code>
 
 <li>reboot
 </OL>
