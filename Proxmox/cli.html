@@ -10,8 +10,9 @@
 
 <body>
 <h2>Cli</h2>
-/usr/sbin/qm
-<ul>
+<p>/usr/sbin/qm
+<h3>Управление виртуальніми машинами</h3>
+<ol>
 <li>Oтобразить список виртуальных машин:
 <p><code>qm list</code>
 или
@@ -34,16 +35,27 @@
 <li>Удалить VM
 <p><code>qm destroy "ID"</code></p>
 
-<li>Инфлрмация о диске
-<p><code>qemu-img info  vm-101-disk-0.qcow2</code></p>
+<li>Показать Конфиг :
+  <p><code>qm config 102</code></p>
 
+</ol>
+
+<h3>Управление ОС на ВМ </h3>
+<p><code>qm guest exec 100 -- ls -lah /etc</code></p>
+<p><code>qm guest exec 100 -- hostname</code></p>
+<p>guest exec:	Выполнение команды через Guest Agent
+<p>--  это разделитель, обозначающий конец параметров самой команды qm. Всё, что следует после него, передаётся для выполнения внутри виртуальной машины.
+
+<h3>Разное</h3>
+<ul>
 <li>Конфиг VM здесь:
   <p><code>/etc/pve/qemu-server</code></p>
 
-<li>Показать Конфиг :
-  <p><code>qm config 102</code></p>
 <li>Диски VM здесь:
 <p><code>/var/lib/vz/images/</code></p>
+
+<li>Информация о диске
+<p><code>qemu-img info  vm-101-disk-0.qcow2</code></p>
 
 <li>Перезапустите службу pvedaemon, чтобы освежить управление VM
 <p><code>systemctl restart pvedaemon</code></p>
